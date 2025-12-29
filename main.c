@@ -71,6 +71,7 @@
 #define BATTERY_SERVICE_UUID_BASE    {0x01, 0x96, 0x12, 0x16, 0x54, 0x92, 0x75, 0xb5, 0xa2, 0x45, 0xfd, 0xab, 0x39, 0xc4, 0x4b, 0xd4} /**< Generic Access */
 #define BATTERY_CHARACTERISTIC_UUID  0xC439                                       /**< Unknown Characteristic - Battery (NOTIFY) */
 
+#define TX_POWER_LEVEL               (4)                                          /**< TX Power Level value. This will be used to set the radio transmit power. */
 
 static ble_db_discovery_t            m_ble_db_discovery;                          /**< Structure used for Database Discovery module. */
 
@@ -489,6 +490,16 @@ static void ble_stack_init(void)
 }
 
 
+/** @brief Function for the GAP initialization.
+ */
+static void gap_params_init(void)
+{
+    uint32_t err_code;
+    err_code = sd_ble_gap_tx_power_set(TX_POWER_LEVEL);
+    APP_ERROR_CHECK(err_code);
+}
+
+
 /** @brief Handle events from leds timer.
  *
  * @param[in] p_context  parameter registered in timer start function.
@@ -760,6 +771,7 @@ int main(void)
     trace_init();
     timers_init();
     ble_stack_init();
+    gap_params_init();
     my_services_init();
 
     // Start execution
