@@ -147,7 +147,6 @@ static void scan_start(void)
     m_control_handle = BLE_GATT_HANDLE_INVALID;
     m_battery_handle = BLE_GATT_HANDLE_INVALID;
     nrf_gpio_pin_clear(PIN_TURBO_LED);
-    nrf_gpio_pin_clear(PIN_BATT_LED);
     nrf_gpio_pin_clear(PIN_CAR_BATT_LED);
 
     app_timer_start(m_leds_timer_id, LED_BLINK_INTERVAL, NULL);
@@ -676,7 +675,7 @@ static void gpio_init(void)
     nrf_gpio_cfg_output(PIN_TURBO_LED);
     nrf_gpio_pin_clear(PIN_TURBO_LED);
     nrf_gpio_cfg_output(PIN_BATT_LED);
-    nrf_gpio_pin_clear(PIN_BATT_LED);
+    nrf_gpio_pin_set(PIN_BATT_LED);
     nrf_gpio_cfg_output(PIN_CAR_BATT_LED);
     nrf_gpio_pin_clear(PIN_CAR_BATT_LED);
 }
@@ -766,6 +765,7 @@ int main(void)
     // Start execution
     application_timers_start();
     scan_start();
+    nrf_gpio_pin_clear(PIN_BATT_LED);
 
     // Set low power mode
     sd_power_dcdc_mode_set(NRF_POWER_DCDC_ENABLE);
